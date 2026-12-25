@@ -1,0 +1,50 @@
+from Order import orders
+
+
+def calculate_total():
+    total = 0
+
+    for order in orders:
+        total += order["price"] * order["quantity"]
+
+    return total
+
+
+def calculate_discount(total):
+    if total > 1000000:
+        return total * 0.10
+    else:
+        return 0
+
+
+def print_invoice():
+    if not orders:
+        print("\nNo orders to print.")
+        return
+
+    total = calculate_total()
+    discount = calculate_discount(total)
+    final_amount = total - discount
+
+    print("\n" + "=" * 50)
+    print("                 COFFEE HOUSE")
+    print("                    INVOICE")
+    print("=" * 50)
+
+    for order in orders:
+        subtotal = order["price"] * order["quantity"]
+
+        print(
+            f"{order['name']:<25} "
+            f"x {order['quantity']} "
+            f"= {subtotal:,} Toman"
+        )
+
+    print("-" * 50)
+    print(f"{'Total:':<30} {total:>15,} Toman")
+    print(f"{'Discount:':<30} {discount:>15,.0f} Toman")
+    print("-" * 50)
+    print(f"{'FINAL PAYMENT:':<30} {final_amount:>15,.0f} Toman")
+    print("=" * 50)
+    print("          THANK YOU FOR YOUR ORDER!")
+    print("=" * 50)
